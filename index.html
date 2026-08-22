@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Question For You Tintswalo babe 💌</title>
+<title>A Question For You 💌</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -325,9 +325,9 @@
 <div class="blocked-wrap hidden" id="blockedScreen">
   <div class="blocked-card">
     <span class="emoji">💻</span>
-    <h1 style="font-size:22px;">La munhu wa mina tirhisa Laptop hayi phone ya wena!</h1>
+    <h1 style="font-size:22px;">This one's a laptop date</h1>
     <p style="font-family:var(--font-body); font-weight:600; color:var(--grape);">
-      Open this on a laptop for the full experience. 😉
+      Open this on a laptop or desktop for the full experience — it's way more fun that way. 😉
     </p>
   </div>
 </div>
@@ -336,7 +336,7 @@
 
   <!-- SCREEN 1: the question -->
   <div class="card" id="screen-question">
-    <div class="eyebrow">an important question, Since we didnt celebrate your birthday Together</div>
+    <div class="eyebrow">an important question</div>
     <h1>Do you wanna go out<br>on a Date? 💕</h1>
     <div class="sub">choose wisely, this button has a mind of its own</div>
 
@@ -366,11 +366,10 @@
       <label for="loc">Location</label>
       <select id="loc" required>
         <option value="" disabled selected>Pick a spot</option>
-        <option>Your favourite Restaurant 🌇</option>
-        <option>Just walking at the Mall 🛍️</option>
+        <option>Our favourite pizza place 🍕</option>
+        <option>Rooftop sunset spot 🌇</option>
         <option>Cozy cinema night 🎬</option>
         <option>Picnic in the park 🧺</option>
-        <option>In your room 🛏️</option>
         <option>Surprise me 🎲</option>
       </select>
     </div>
@@ -378,12 +377,11 @@
     <div class="field">
       <label for="attire">Attire</label>
       <select id="attire" required>
-        <option value="" disabled selected>What should We wear?</option>
+        <option value="" disabled selected>What should I wear?</option>
         <option>Casual 👟</option>
         <option>Smart casual 👖</option>
         <option>Fancy, dress to impress 👗</option>
         <option>Comfy pyjamas, staying in 🛋️</option>
-        <option>Naked</option>
       </select>
     </div>
 
@@ -400,7 +398,7 @@
 
   <!-- SCREEN 4: the reveal -->
   <div class="card hidden final" id="screen-final">
-    <h1>Naku Rhandza 💘</h1>
+    <h1>I Love You! 💘</h1>
     <div class="sub">it's a date. can't wait.</div>
     <div class="recap" id="recap"></div>
   </div>
@@ -471,13 +469,12 @@
   // --- runaway No button logic ---
   const dodgeLines = [
     "Nice try 😏",
-    "Waaa unge click swaku tsanda🥺",
     "Nope!",
     "Not happening",
     "Try again",
     "Almost got me",
     "Getting warmer... to Yes!",
-    "Babe Wophuta sweswo uswivona kahle unge click",
+    "So close, yet so far",
     "Yes is right there 👉",
     "I dare you to catch me",
     "Ok fine, I'll slow down 🥺"
@@ -519,7 +516,7 @@
     if(dodgeCount === 1){
       hintText.textContent = "wow, it really doesn't want to be clicked";
     } else if (dodgeCount === 4){
-      hintText.textContent = "Babe Tshika sweswo, Yes is a lot easier to click 👀";
+      hintText.textContent = "just saying, Yes is a lot easier to click 👀";
     } else if (dodgeCount >= 8){
       hintText.textContent = "ok you've proven your point, just click Yes 😂";
     }
@@ -560,7 +557,7 @@
     screenLoading.classList.remove('hidden');
 
     // send her picks to you — silent, she doesn't need to do anything
-    if (window.emailjs && EMAILJS_PUBLIC_KEY !== "9E-PTWJhixE6du8wI") {
+    if (window.emailjs) {
       const dateObjForEmail = new Date(dtInput.value);
       emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
         date: dateObjForEmail.toLocaleString(undefined, {
@@ -570,7 +567,10 @@
         location: locSelect.value,
         attire: attireSelect.value,
         answer: "YES 💕"
-      }).catch((err)=> console.error('EmailJS send failed:', err));
+      }).then(()=> console.log('EmailJS send succeeded'))
+        .catch((err)=> console.error('EmailJS send failed:', err));
+    } else {
+      console.error('EmailJS library did not load — window.emailjs is undefined');
     }
 
     const messages = [
