@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question For You Tintswalo babe 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a: #ffd6e8;
+    --bg-b: #fff3b0;
+    --ink: #2e1a47;
+    --hot-pink: #ff3e7f;
+    --grape: #6c4ab6;
+    --gold: #ffb703;
+    --card: #fffaf3;
+    --card-edge: #2e1a47;
+    --shadow: rgba(46, 26, 71, 0.25);
+
+    --font-display: 'Baloo 2', system-ui, sans-serif;
+    --font-body: 'Quicksand', system-ui, sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    font-family: var(--font-body);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+    position: relative;
+  }
+
+  /* ambient floating doodles */
+  .doodle{
+    position: fixed;
+    font-size: 28px;
+    opacity: 0.35;
+    animation: float 7s ease-in-out infinite;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(-4deg); }
+    50%{ transform: translateY(-26px) rotate(6deg); }
+  }
+
+  .stage{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card{
+    background: var(--card);
+    border: 3px solid var(--card-edge);
+    border-radius: 28px 32px 26px 34px;
+    padding: 40px 32px;
+    box-shadow: 10px 10px 0 var(--shadow);
+    transform: rotate(-1deg);
+    position: relative;
+    animation: settle 0.5s ease;
+  }
+  @keyframes settle{
+    from{ transform: rotate(-1deg) scale(0.9); opacity:0; }
+    to{ transform: rotate(-1deg) scale(1); opacity:1; }
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grape);
+    text-align:center;
+    margin-bottom: 10px;
+  }
+
+  h1{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.15;
+    text-align: center;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .sub{
+    text-align:center;
+    font-size: 15px;
+    color: var(--grape);
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+
+  /* --- question screen --- */
+  .btn-row{
+    display:flex;
+    justify-content:center;
+    gap: 20px;
+    position: relative;
+    min-height: 140px;
+    align-items: center;
+  }
+
+  .btn{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .btn-yes{
+    background: var(--hot-pink);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .btn-yes:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+  .btn-yes:active{ transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+
+  .btn-no{
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    position: relative;
+  }
+
+  .bubble{
+    position: absolute;
+    top: -46px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .bubble.show{ opacity: 1; }
+  .bubble::after{
+    content:'';
+    position:absolute;
+    bottom:-6px;
+    left:50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+  }
+
+  .hint{
+    text-align:center;
+    margin-top: 22px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: #a08fc2;
+  }
+
+  /* --- form screen --- */
+  .field{ margin-bottom: 18px; }
+  .field label{
+    display:block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--grape);
+    margin-bottom: 6px;
+  }
+  .field input, .field select{
+    width: 100%;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2.5px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+  .field input:focus, .field select:focus{
+    border-color: var(--hot-pink);
+  }
+
+  .finish-btn{
+    width: 100%;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 14px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .finish-btn:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+  .finish-btn:active{ transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .finish-btn:disabled{ opacity: 0.6; cursor: not-allowed; }
+
+  /* --- loading screen --- */
+  .loading{
+    text-align: center;
+    padding: 30px 0;
+  }
+  .heart-pulse{
+    font-size: 52px;
+    display: inline-block;
+    animation: pulse 0.7s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform: scale(1); }
+    50%{ transform: scale(1.25); }
+  }
+  .loading-text{
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--grape);
+  }
+
+  /* --- final screen --- */
+  .final{
+    text-align: center;
+  }
+  .final h1{
+    font-size: 40px;
+    color: var(--hot-pink);
+    animation: wobble 1.4s ease-in-out infinite;
+  }
+  @keyframes wobble{
+    0%,100%{ transform: rotate(-2deg); }
+    50%{ transform: rotate(2deg); }
+  }
+  .recap{
+    background: #fef2ff;
+    border: 2px dashed var(--grape);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 18px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .recap b{ color: var(--grape); }
+
+  .hidden{ display: none !important; }
+
+  /* falling hearts confetti */
+  .confetti-heart{
+    position: fixed;
+    top: -40px;
+    font-size: 22px;
+    z-index: 5;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+  }
+
+  @media (max-width: 420px){
+    .card{ padding: 30px 20px; }
+    h1{ font-size: 24px; }
+    .btn-row{ flex-wrap: wrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  /* --- desktop-only gate --- */
+  .blocked-wrap{
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+  }
+  .blocked-card{
+    background: var(--card);
+    border: 3px solid var(--card-edge);
+    border-radius: 28px 32px 26px 34px;
+    padding: 40px 32px;
+    box-shadow: 10px 10px 0 var(--shadow);
+    text-align: center;
+  }
+  .blocked-card .emoji{
+    font-size: 44px;
+    display:block;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="blocked-wrap hidden" id="blockedScreen">
+  <div class="blocked-card">
+    <span class="emoji">💻</span>
+    <h1 style="font-size:22px;">This one's a laptop date</h1>
+    <p style="font-family:var(--font-body); font-weight:600; color:var(--grape);">
+      Open this on a laptop for the full experience. 😉
+    </p>
+  </div>
+</div>
+
+<div class="stage" id="mainStage">
+
+  <!-- SCREEN 1: the question -->
+  <div class="card" id="screen-question">
+    <div class="eyebrow">an important question, Since we didnt celebrate your birthday Together</div>
+    <h1>Do you wanna go out<br>on a Date? 💕</h1>
+    <div class="sub">choose wisely, this button has a mind of its own</div>
+
+    <div class="btn-row">
+      <button class="btn btn-yes" id="yesBtn">Yes 😍</button>
+      <button class="btn btn-no" id="noBtn" style="position:relative;">
+        <span class="bubble" id="bubble">Nice try 😏</span>
+        No
+      </button>
+    </div>
+
+    <div class="hint" id="hintText">psst... try clicking "No"</div>
+  </div>
+
+  <!-- SCREEN 2: the details form -->
+  <div class="card hidden" id="screen-form">
+    <div class="eyebrow">yay! let's plan it</div>
+    <h1>The Details 📋</h1>
+    <div class="sub">fill this in and I'll see you there</div>
+
+    <div class="field">
+      <label for="dt">Date &amp; time</label>
+      <input type="datetime-local" id="dt" required>
+    </div>
+
+    <div class="field">
+      <label for="loc">Location</label>
+      <select id="loc" required>
+        <option value="" disabled selected>Pick a spot</option>
+        <option>Your favourite Restaurant 🌇</option>
+        <option>Just walking at the Mall 🛍️</option>
+        <option>Cozy cinema night 🎬</option>
+        <option>Picnic in the park 🧺</option>
+        <option>In your room 🛏️</option>
+        <option>Surprise me 🎲</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="attire">Attire</label>
+      <select id="attire" required>
+        <option value="" disabled selected>What should We wear?</option>
+        <option>Casual 👟</option>
+        <option>Smart casual 👖</option>
+        <option>Fancy, dress to impress 👗</option>
+        <option>Comfy pyjamas, staying in 🛋️</option>
+        <option>Naked</option>
+      </select>
+    </div>
+
+    <button class="finish-btn" id="finishBtn">Finish 💌</button>
+  </div>
+
+  <!-- SCREEN 3: loading -->
+  <div class="card hidden" id="screen-loading">
+    <div class="loading">
+      <span class="heart-pulse">💗</span>
+      <div class="loading-text" id="loadingText">locking in the date...</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: the reveal -->
+  <div class="card hidden final" id="screen-final">
+    <h1>Naku Rhandza 💘</h1>
+    <div class="sub">it's a date. can't wait.</div>
+    <div class="recap" id="recap"></div>
+  </div>
+
+</div>
+
+<!-- EmailJS: sends her picks straight to your inbox, no backend needed -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  // ---- desktop-only gate ----
+  // Blocks phones/tablets by user agent AND narrow screen width, and
+  // never attaches any button logic if either check fails.
+  function isMobileDevice(){
+    const uaMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
+    const narrowScreen = window.innerWidth < 900;
+    const touchOnly = ('ontouchstart' in window) && window.innerWidth < 1024;
+    return uaMobile || (narrowScreen && touchOnly) || (uaMobile === false && narrowScreen && 'ontouchstart' in window);
+  }
+
+  if (isMobileDevice()) {
+    document.getElementById('mainStage').remove();
+    document.getElementById('blockedScreen').classList.remove('hidden');
+  } else {
+    initDateInvite();
+  }
+
+  function initDateInvite(){
+
+  // ==== EmailJS setup — fill these in with your own free account ====
+  // 1. Sign up free at https://www.emailjs.com
+  // 2. Add an Email Service (e.g. Gmail) -> copy its Service ID below
+  // 3. Create an Email Template with variables: {{date}} {{location}} {{attire}}
+  //    -> copy its Template ID below
+  // 4. Account -> General -> copy your Public Key below
+  const EMAILJS_PUBLIC_KEY  = "9E-PTWJhixE6du8wI";
+  const EMAILJS_SERVICE_ID  = "service_h2ochge";
+  const EMAILJS_TEMPLATE_ID = "template_63nhso4";
+
+  if (window.emailjs && EMAILJS_PUBLIC_KEY !== "9E-PTWJhixE6du8wI") {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  }
+
+  // ambient background doodles
+  const doodleEmojis = ['💗','💫','✨','💌','🌸','💖'];
+  for(let i=0;i<10;i++){
+    const d = document.createElement('div');
+    d.className = 'doodle';
+    d.textContent = doodleEmojis[i % doodleEmojis.length];
+    d.style.left = Math.random()*95 + 'vw';
+    d.style.top = Math.random()*90 + 'vh';
+    d.style.animationDelay = (Math.random()*4) + 's';
+    d.style.fontSize = (18 + Math.random()*20) + 'px';
+    document.body.appendChild(d);
+  }
+
+  const screenQuestion = document.getElementById('screen-question');
+  const screenForm = document.getElementById('screen-form');
+  const screenLoading = document.getElementById('screen-loading');
+  const screenFinal = document.getElementById('screen-final');
+
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const bubble = document.getElementById('bubble');
+  const hintText = document.getElementById('hintText');
+  const btnRow = document.querySelector('.btn-row');
+
+  // --- runaway No button logic ---
+  const dodgeLines = [
+    "Nice try 😏",
+    "Waaa unge click swaku tsanda🥺",
+    "Nope!",
+    "Not happening",
+    "Try again",
+    "Almost got me",
+    "Getting warmer... to Yes!",
+    "Babe Wophuta sweswo uswivona kahle unge click",
+    "Yes is right there 👉",
+    "I dare you to catch me",
+    "Ok fine, I'll slow down 🥺"
+  ];
+  let dodgeCount = 0;
+  let yesScale = 1;
+
+  function showBubble(text){
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(showBubble._t);
+    showBubble._t = setTimeout(()=> bubble.classList.remove('show'), 1200);
+  }
+
+  function dodge(){
+    dodgeCount++;
+    showBubble(dodgeLines[Math.min(dodgeCount-1, dodgeLines.length-1)]);
+
+    // move the No button to a random spot within the row bounds
+    const rowRect = btnRow.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = rowRect.width - btnRect.width - 10;
+    const maxY = rowRect.height - btnRect.height - 10;
+    const randX = Math.random() * Math.max(maxX, 40) - maxX/2;
+    const randY = Math.random() * Math.max(maxY, 40) - maxY/2;
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = `calc(50% + ${randX}px)`;
+    noBtn.style.top = `calc(50% + ${randY}px)`;
+
+    // grow Yes a little each time, so the outcome gets more obvious
+    yesScale = Math.min(yesScale + 0.06, 1.6);
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    // shrink No a touch, and eventually fade the hint into a nudge
+    const noScale = Math.max(1 - dodgeCount * 0.04, 0.55);
+    noBtn.style.setProperty('transform', `scale(${noScale})`, 'important');
+
+    if(dodgeCount === 1){
+      hintText.textContent = "wow, it really doesn't want to be clicked";
+    } else if (dodgeCount === 4){
+      hintText.textContent = "Babe Tshika sweswo, Yes is a lot easier to click 👀";
+    } else if (dodgeCount >= 8){
+      hintText.textContent = "ok you've proven your point, just click Yes 😂";
+    }
+  }
+
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    dodge();
+  });
+  // touch support for mobile: dodge on touchstart before a tap can land
+  noBtn.addEventListener('touchstart', (e)=>{
+    e.preventDefault();
+    dodge();
+  }, {passive:false});
+
+  yesBtn.addEventListener('click', ()=>{
+    screenQuestion.classList.add('hidden');
+    screenForm.classList.remove('hidden');
+  });
+
+  // --- form / finish ---
+  const finishBtn = document.getElementById('finishBtn');
+  const dtInput = document.getElementById('dt');
+  const locSelect = document.getElementById('loc');
+  const attireSelect = document.getElementById('attire');
+  const loadingText = document.getElementById('loadingText');
+  const recap = document.getElementById('recap');
+
+  finishBtn.addEventListener('click', ()=>{
+    if(!dtInput.value || !locSelect.value || !attireSelect.value){
+      finishBtn.textContent = "fill it all in first! 🥺";
+      setTimeout(()=> finishBtn.textContent = "Finish 💌", 1400);
+      return;
+    }
+
+    screenForm.classList.add('hidden');
+    screenLoading.classList.remove('hidden');
+
+    // send her picks to you — silent, she doesn't need to do anything
+    if (window.emailjs && EMAILJS_PUBLIC_KEY !== "9E-PTWJhixE6du8wI") {
+      const dateObjForEmail = new Date(dtInput.value);
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        date: dateObjForEmail.toLocaleString(undefined, {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        }),
+        location: locSelect.value,
+        attire: attireSelect.value,
+        answer: "YES 💕"
+      }).catch((err)=> console.error('EmailJS send failed:', err));
+    }
+
+    const messages = [
+      "locking in the date...",
+      "telling my heart to calm down...",
+      "picking out an outfit...",
+      "practicing my smile...",
+      "almost there..."
+    ];
+    let i = 0;
+    loadingText.textContent = messages[0];
+    const interval = setInterval(()=>{
+      i++;
+      if(i < messages.length){
+        loadingText.textContent = messages[i];
+      }
+    }, 550);
+
+    setTimeout(()=>{
+      clearInterval(interval);
+      screenLoading.classList.add('hidden');
+      screenFinal.classList.remove('hidden');
+
+      const dateObj = new Date(dtInput.value);
+      const niceDate = dateObj.toLocaleString(undefined, {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      recap.innerHTML = `
+        <div><b>When:</b> ${niceDate}</div>
+        <div><b>Where:</b> ${locSelect.value}</div>
+        <div><b>What to wear:</b> ${attireSelect.value}</div>
+      `;
+
+      launchHearts();
+    }, messages.length * 550 + 300);
+  });
+
+  // --- falling hearts on the final screen ---
+  function launchHearts(){
+    const hearts = ['💗','💖','💕','❤️','💘'];
+    const spawn = ()=>{
+      const h = document.createElement('div');
+      h.className = 'confetti-heart';
+      h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.fontSize = (16 + Math.random()*20) + 'px';
+      const duration = 3 + Math.random()*3;
+      h.style.animationDuration = duration + 's';
+      document.body.appendChild(h);
+      setTimeout(()=> h.remove(), duration*1000 + 200);
+    };
+    for(let i=0;i<12;i++) setTimeout(spawn, i*120);
+    setInterval(spawn, 450);
+  }
+
+  } // end initDateInvite
+</script>
+
+</body>
+</html>
